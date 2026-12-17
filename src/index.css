@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg: 9 10 11; --card: 19 21 23; --elev: 29 32 35; --line: 42 46 50; --fg: 237 240 242; --muted: 145 153 161; --accent: 52 211 118; --onaccent: 4 24 12; --danger: 248 113 113; color-scheme: dark; }
+:root[data-theme='light'] { --bg: 244 246 245; --card: 255 255 255; --elev: 236 240 238; --line: 219 225 222; --fg: 20 26 23; --muted: 91 102 96; --accent: 14 128 68; --onaccent: 255 255 255; --danger: 190 40 40; color-scheme: light; }
+
+body { @apply bg-bg text-fg antialiased; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+:focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+
+@layer components {
+  .card { @apply min-w-0 rounded-2xl border border-line bg-card p-4 sm:p-5; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-accent text-onaccent hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line bg-card hover:bg-elev; }
+  .btn-icon { @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted transition hover:bg-elev hover:text-fg active:scale-90 disabled:opacity-30 disabled:pointer-events-none; }
+  .input { @apply w-full min-h-11 rounded-xl border border-line bg-elev px-3 py-2 text-base outline-none transition focus:border-accent sm:text-sm; }
+  .label { @apply mb-1.5 block text-sm font-medium text-muted; }
+  .h2 { @apply text-base font-semibold; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
